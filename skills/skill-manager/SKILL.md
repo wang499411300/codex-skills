@@ -1,6 +1,6 @@
 ---
-name: skill-manager
-description: Manage skills catalogue. When the user says "sync skills", "update skill dictionary", "show my skills", "manage skills", "subscription status of skills", "what skills do I have", or "regenerate skill dictionary", scan all skill directories, update the registry, and regenerate the markdown dictionary file at C:\Users\AXTON\Desktop\codex_skill_dir.
+ name: skill-manager
+ description: Manage skills catalogue. When the user says "sync skills", "update skill dictionary", "show my skills", "manage skills", "subscription status of skills", "what skills do I have", or "regenerate skill dictionary", scan all skill directories, update the registry, and regenerate the markdown dictionary file at ~/Desktop/codex_skill_dir.
 allowed-tools: Read Write Bash
 ---
 
@@ -22,7 +22,7 @@ Do not invoke automatically at session start unless the user asks.
 
 ## Output Location
 
-All output lands in `C:\Users\AXTON\Desktop\codex_skill_dir\`:
+All output lands in `~/Desktop/codex_skill_dir/`:
 
 | File | Purpose |
 |------|---------|
@@ -36,31 +36,27 @@ The dictionary separates subscribed (commonly used) skills at the top into categ
 ### 1. Sync
 
 ```bash
-python "C:\Users\AXTON\.codex\skills\skill-manager\scripts\skill-manager.py" sync
-```
+python ~/.codex/skills/skill-manager/scripts/skill-manager.py sync
 
 Scans all skill directories (user skills, `.system` skills, plugin skills, nested skills), compares against the registry, detects new skills, and regenerates `skills-dictionary.md`.
 
 ### 2. Subscribe / Unsubscribe
 
 ```bash
-python "C:\Users\AXTON\.codex\skills\skill-manager\scripts\skill-manager.py" subscribe "<skill-name>"
-python "C:\Users\AXTON\.codex\skills\skill-manager\scripts\skill-manager.py" unsubscribe "<skill-name>"
-```
+python ~/.codex/skills/skill-manager/scripts/skill-manager.py subscribe "<skill-name>"
+python ~/.codex/skills/skill-manager/scripts/skill-manager.py unsubscribe "<skill-name>"
 
 ### 3. View (in terminal)
 
 ```bash
-python "C:\Users\AXTON\.codex\skills\skill-manager\scripts\skill-manager.py" show
-python "C:\Users\AXTON\.codex\skills\skill-manager\scripts\skill-manager.py" show new
-python "C:\Users\AXTON\.codex\skills\skill-manager\scripts\skill-manager.py" show subscribed
-```
+python ~/.codex/skills/skill-manager/scripts/skill-manager.py show
+python ~/.codex/skills/skill-manager/scripts/skill-manager.py show new
+python ~/.codex/skills/skill-manager/scripts/skill-manager.py show subscribed
 
 ### 4. Regenerate markdown only (no rescan)
 
 ```bash
-python "C:\Users\AXTON\.codex\skills\skill-manager\scripts\skill-manager.py" markdown
-```
+python ~/.codex/skills/skill-manager/scripts/skill-manager.py markdown
 
 ## Status Symbols
 
